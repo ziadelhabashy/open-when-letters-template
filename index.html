@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open When Letters – Free Digital Love Letters HTML Template</title>
+<meta name="description" content="A set of digital open-when letters: sealed envelopes like &quot;open when you're sad&quot; or &quot;open when you miss me&quot; that open into handwritten notes. Free single-file HTML template.">
+<meta name="keywords" content="open when letters, open when you miss me, digital love letters, long distance relationship gift, romantic website, gift for girlfriend, gift for boyfriend, html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/open-when-letters-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open When Letters – Free Digital Love Letters HTML Template">
+<meta property="og:description" content="Digital open-when letters: sealed envelopes for every moment that open into handwritten-style notes. Free HTML template.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/open-when-letters-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/open-when-letters-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1E3A3E;
+    --bg2: #16292C;
+    --ink: #F6EFE3;
+    --soft: #B9CFCB;
+    --kraft: #D7B58A;
+    --kraft2: #C49E70;
+    --seal: #A8243A;
+    --paper: #FFFBF3;
+    --pen: #2B2A35;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  body {
+    background: linear-gradient(var(--bg), var(--bg2)) fixed;
+    color: var(--ink);
+    font: 17px/1.6 "Lora", Georgia, serif;
+    min-height: 100svh;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font: inherit; cursor: pointer; color: inherit; }
+  :focus-visible { outline: 3px solid var(--kraft); outline-offset: 4px; }
+
+  header {
+    text-align: center; max-width: 640px; margin: 0 auto;
+    padding: calc(env(safe-area-inset-top, 0px) + 3rem) 1.25rem 2rem;
+  }
+  header .to { font-family: "Caveat", cursive; font-size: 1.6rem; color: var(--kraft); }
+  header h1 { font-family: "Caveat", cursive; font-weight: 700; font-size: clamp(3rem, 13vw, 4.6rem); line-height: 1; margin: .2rem 0 .8rem; }
+  header p { color: var(--soft); }
+  .progress { margin-top: 1rem; color: var(--soft); font-size: .95rem; }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.6rem 1.2rem; max-width: 1000px; margin: 0 auto;
+    padding: 1rem 1.25rem calc(env(safe-area-inset-bottom, 0px) + 4rem);
+  }
+  .env {
+    position: relative; aspect-ratio: 16 / 10; border: 0; border-radius: 6px;
+    background: var(--kraft);
+    box-shadow: 0 18px 30px -18px rgba(0,0,0,.7);
+    overflow: hidden; text-align: center;
+    transition: transform .25s;
+    animation: drop .6s backwards;
+  }
+  @keyframes drop { from { opacity: 0; transform: translateY(20px); } }
+  .env:hover { transform: translateY(-4px) rotate(-.5deg); }
+  .env::before {             /* flap */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 58%;
+    background: var(--kraft2);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .env::after {              /* side folds */
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(to top right, transparent 49.5%, rgba(0,0,0,.06) 50%) left bottom / 50% 60% no-repeat,
+      linear-gradient(to top left, transparent 49.5%, rgba(0,0,0,.06) 50%) right bottom / 50% 60% no-repeat;
+  }
+  .env .seal {
+    position: absolute; left: 50%; top: 58%; width: 46px; height: 46px; margin: -23px 0 0 -23px; z-index: 2;
+    border-radius: 50%; background: radial-gradient(circle at 35% 35%, #CF4A5E, var(--seal) 60%, #7C1528);
+    box-shadow: 0 3px 6px rgba(0,0,0,.35), inset 0 0 0 4px rgba(0,0,0,.12);
+    display: grid; place-items: center;
+  }
+  .env .seal svg { width: 20px; fill: rgba(255,230,230,.85); }
+  .env .label {
+    position: absolute; left: 0; right: 0; bottom: 10%; z-index: 2; padding: 0 1rem;
+    font-family: "Caveat", cursive; font-size: clamp(1.35rem, 5vw, 1.6rem); font-weight: 700; color: #4A2F1A; line-height: 1.1;
+  }
+  .env.read .seal { background: none; box-shadow: inset 0 0 0 2px rgba(124,21,40,.35); }
+  .env.read .seal svg { fill: rgba(124,21,40,.4); }
+  .env.read::before { opacity: .75; }
+
+  /* open letter */
+  .modal {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 1rem) 1rem calc(env(safe-area-inset-bottom, 0px) + 1rem);
+    background: rgba(10,20,22,.72); backdrop-filter: blur(4px);
+    opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s linear .35s;
+  }
+  .modal.on { opacity: 1; visibility: visible; transition: opacity .35s; }
+  .letter {
+    position: relative; width: min(520px, 100%); max-height: 100%; overflow-y: auto;
+    background: var(--paper); color: var(--pen);
+    background-image: repeating-linear-gradient(transparent 0 33px, rgba(70,110,140,.16) 33px 34px);
+    border-radius: 4px; padding: 2.6rem 1.6rem 2rem 2.4rem;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.7);
+    transform: translateY(60px) rotate(1deg) scale(.95); transition: transform .55s cubic-bezier(.2,.9,.3,1.15);
+  }
+  .letter::before { content: ""; position: absolute; top: 0; bottom: 0; left: 1.4rem; width: 1px; background: rgba(200,60,80,.35); }
+  .modal.on .letter { transform: none; }
+  .letter .when { font-family: "Caveat", cursive; font-size: 1.5rem; color: var(--seal); }
+  .letter .body { font-family: "Caveat", cursive; font-size: 1.55rem; line-height: 34px; margin-top: .4rem; }
+  .letter .body p + p { margin-top: 34px; }
+  .letter .sign { font-family: "Caveat", cursive; font-size: 1.6rem; text-align: right; margin-top: 34px; }
+  .close {
+    position: absolute; top: .5rem; right: .5rem; width: 44px; height: 44px; border: 0; background: none;
+    border-radius: 50%; color: var(--pen); font-size: 1.6rem; line-height: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="to">For {{RECIPIENT}}</p>
+  <h1>{{TITLE}}</h1>
+  <p>{{INTRO}}</p>
+  <p class="progress" id="progress"></p>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="when">
+  <article class="letter">
+    <button class="close" id="close" aria-label="Close letter">×</button>
+    <p class="when" id="when"></p>
+    <div class="body" id="body"></div>
+    <p class="sign" id="sign"></p>
+  </article>
+</div>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  const CONFIG = {
+    RECIPIENT: 'Their Name',
+    SENDER: 'Your Name',
+    PAGE_TITLE: 'Open when… for {{RECIPIENT}}',
+
+    TITLE: 'Open when…',
+    INTRO: 'A letter for every moment. Open each one only when the time is right.',
+    SIGN_OFF: 'Love, {{SENDER}}',
+
+    // Add, remove or reorder letters. WHEN is written on the envelope.
+    LETTERS: [
+      { WHEN: "Open when you're sad",          LINES: ['[What you want them to hear when they are sad]', '[Another line]'] },
+      { WHEN: 'Open when you miss me',          LINES: ['[What to read when they miss you]', '[Another line]'] },
+      { WHEN: "Open when you can't sleep",      LINES: ['[Something calm and sweet for a sleepless night]'] },
+      { WHEN: 'Open when you need a laugh',     LINES: ['[An inside joke or funny memory]'] },
+      { WHEN: 'Open when you feel stressed',    LINES: ['[Words of encouragement]', '[A reminder of how strong they are]'] },
+      { WHEN: 'Open when we had a fight',       LINES: ['[What you want them to remember after an argument]'] },
+      { WHEN: "Open when it's your birthday",   LINES: ['[A birthday note]'] },
+      { WHEN: 'Open when you want to know how much I love you', LINES: ['[Everything]'] }
+    ],
+
+    PROGRESS: '{{OPENED}} of {{TOTAL}} opened'   // set to '' to hide
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  function tpl(s, depth) {
+    depth = depth || 0;
+    return String(s).replace(/\{\{(\w+)\}\}/g, (m, k) =>
+      k in CONFIG ? (depth < 3 ? tpl(CONFIG[k], depth + 1) : String(CONFIG[k])) : m);
+  }
+  (function fill() {
+    if (!/^\s*(her|his|their|your)\s+name\s*$/i.test(CONFIG.RECIPIENT || '')) document.title = tpl(CONFIG.PAGE_TITLE);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => { if (n.nodeValue.includes('{{')) n.nodeValue = tpl(n.nodeValue); });
+  })();
+
+  {
+    const $ = id => document.getElementById(id);
+    const KEY = 'open-when-read';
+    let read = [];
+    try { read = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(read)); } catch (e) {} };
+    const heart = '<svg viewBox="0 0 100 90"><path d="M50 88 C20 66 2 48 2 27 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 27 C98 48 80 66 50 88Z"/></svg>';
+    const letters = CONFIG.LETTERS || [];
+
+    function progress() {
+      if (!CONFIG.PROGRESS) return;
+      CONFIG.OPENED = letters.filter(l => read.includes(l.WHEN)).length;
+      CONFIG.TOTAL = letters.length;
+      $('progress').textContent = tpl(CONFIG.PROGRESS);
+    }
+
+    letters.forEach((l, i) => {
+      const b = document.createElement('button');
+      b.className = 'env' + (read.includes(l.WHEN) ? ' read' : '');
+      b.style.animationDelay = (i * 70) + 'ms';
+      b.innerHTML = '<span class="seal">' + heart + '</span><span class="label"></span>';
+      b.querySelector('.label').textContent = tpl(l.WHEN);
+      b.addEventListener('click', () => open(l, b));
+      $('grid').appendChild(b);
+    });
+    progress();
+
+    let lastBtn;
+    function open(l, b) {
+      lastBtn = b;
+      $('when').textContent = tpl(l.WHEN) + '…';
+      const body = $('body'); body.textContent = '';
+      (l.LINES || []).forEach(t => { const p = document.createElement('p'); p.textContent = tpl(t); body.appendChild(p); });
+      $('sign').textContent = tpl(CONFIG.SIGN_OFF);
+      $('modal').classList.add('on');
+      $('modal').querySelector('.letter').scrollTop = 0;
+      $('close').focus({ preventScroll: true });
+      if (!read.includes(l.WHEN)) { read.push(l.WHEN); save(); b.classList.add('read'); progress(); }
+    }
+    function close() {
+      $('modal').classList.remove('on');
+      if (lastBtn) lastBtn.focus({ preventScroll: true });
+    }
+    $('close').addEventListener('click', close);
+    $('modal').addEventListener('click', e => { if (e.target === $('modal')) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  }
+</script>
+</body>
+</html>
